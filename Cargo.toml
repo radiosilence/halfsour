@@ -1,0 +1,22 @@
+[package]
+name = "halfsour"
+version = "0.0.0"
+edition = "2024"
+description = "Pkl as a Pulumi language: the language host behind `runtime: pkl`"
+license = "MIT"
+repository = "https://github.com/radiosilence/halfsour"
+readme = "README.md"
+keywords = ["pkl", "pulumi", "infrastructure", "iac"]
+categories = ["development-tools"]
+include = ["/src", "/pkl", "/README.md", "/CHANGELOG.md", "/LICENSE"]
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 1
